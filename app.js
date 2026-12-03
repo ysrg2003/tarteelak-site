@@ -81,3 +81,26 @@
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
 })();
+
+// Install video: nothing is fetched until the visitor asks for it.
+(function () {
+  var box = document.getElementById('install-video');
+  var btn = document.getElementById('install-play');
+  if (!box || !btn) return;
+
+  btn.addEventListener('click', function () {
+    var v = document.createElement('video');
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    v.width = 576;
+    v.height = 1280;
+    v.setAttribute('poster', 'assets/install/poster.webp');
+    v.setAttribute('aria-label', 'تسجيل تثبيت التطبيق على أندرويد');
+    v.src = 'assets/install/install.mp4';
+    box.innerHTML = '';
+    box.appendChild(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+})();
