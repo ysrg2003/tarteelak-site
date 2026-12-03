@@ -369,6 +369,15 @@ h2{font-size:clamp(25px,3.2vw,37px);color:var(--heading);margin:0 0 14px}
   .head-inner{gap:16px}
   .btn-head{padding:9px 14px;font-size:14px}
 }
+/* nav: the six section links stay on one row down to 390px and fall into two even rows
+   below that, so none of them hides behind a horizontal scroll and the text size stays put */
+@media (max-width:480px){
+  .site-nav{flex-wrap:wrap;justify-content:space-between;gap:8px 10px;margin-inline:-4px;
+    overflow:visible;white-space:normal}
+}
+@media (max-width:379px){
+  .site-nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start;column-gap:10px;row-gap:6px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none !important;animation:none !important}
