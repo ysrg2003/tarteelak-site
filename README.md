@@ -14,15 +14,10 @@ sitemap.xml       خريطة الموقع
 .nojekyll         يمنع معالجة Jekyll على GitHub Pages
 assets/
   screenshot-real.png   لقطة من التطبيق على هاتف (أرسلها صاحب المشروع)
-  render-p1.png         إعادة بناء لصفحة ١ من بيانات التطبيق وخطه
-  render-p50.png        إعادة بناء لصفحة ٥٠
-  render-p604.png       إعادة بناء لصفحة ٦٠٤
   og.png                صورة المشاركة 1200×630
   favicon.svg
   icon-192.png
   fonts/                نسخ woff2 مختصرة من Noto Kufi Arabic وNoto Sans Arabic وخط KFGQPC
-preview-desktop.png   لقطة الصفحة كاملة على 1440
-preview-mobile.png    لقطة الصفحة كاملة على 390
 ```
 
 ## النشر على GitHub Pages
@@ -58,11 +53,11 @@ google-chrome --headless=new --hide-scrollbars --window-size=390,9000 \
 
 اللقطتان بطول الصفحة كاملة، ويُقصّ الفراغ أسفلهما.
 
-صور `render-p*.png` ليست لقطات من التطبيق: هي إعادة بناء للصفحات من
-`word_reference_layout.json` وخط KFGQPC المضمّن في التطبيق، بقواعد الرسم نفسها
-المأخوذة من `WordReferenceLineView.kt` و`MainActivity.kt` (الإطار الذهبي، شريط
-السورة، شريط البسملة، لون الورق). تُعرض في الصفحة على أنها إعادة بناء. مصادرها
-في `../build/renders/`.
+لقطتا المعاينة الكاملتان (`preview-desktop.png` و`preview-mobile.png`) وصور
+`render-p*.png` تبقى في مجلد العمل ولا تُنشر مع الموقع. الرسم القرآني داخل الصفحة
+يُبنى من بيانات التطبيق نفسه وخط KFGQPC المضمّن فيه، بقواعد الرسم المأخوذة من
+`WordReferenceLineView.kt` و`MainActivity.kt` (الإطار الذهبي، شريط السورة، شريط
+البسملة، لون الورق).
 
 ## ما لم يُفعل
 
