@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  try{
+    var saved=localStorage.getItem('tarteelak-theme');
+    if(saved==='dark'||saved==='light'){document.documentElement.setAttribute('data-theme',saved);}
+  }catch(e){}
+})();
+</script>
 <meta name="google-site-verification" content="NI7SXPmpSwRJ1VUHfwuZsbsJ3TLgLa6IU1VZXcvJQ2A">
 <title>ترتيلك — تسميع يصحّح خطأك قبل أن تكمل</title>
 <meta name="description" content="تطبيق أندرويد عربي للمصحف والتسميع: يخفي النص لتقرأ من حفظك، وحين تخطئ يعلّم الكلمة ويشغّل مقطعها بصوت الحصري، ولا ينتقل إلى الآية التالية قبل تصحيحها. الملف 6 ميجابايت.">
 <link rel="canonical" href="https://tarteelak-site.vercel.app/">
-<meta name="theme-color" content="#276456">
+<meta name="theme-color" content="#F5F7F2" id="theme-color">
 <meta name="color-scheme" content="light">
 
 <meta property="og:type" content="website">
@@ -78,6 +86,10 @@
       <a href="#tasmee">التسميع</a>
       <a href="#size">الحجم</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="التبديل إلى المظهر الداكن">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    </button>
     <a class="btn btn-solid btn-head" href="https://github.com/ysrg2003/tarteelak/releases/download/tarteelak-v1.0.10/Tarteelak-1.0.10.apk">نزّل التطبيق</a>
   </div>
 </header>
