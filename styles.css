@@ -131,8 +131,6 @@ h2{font-size:clamp(25px,3.2vw,37px);color:var(--green-deep);margin:0 0 14px}
 
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-/* seven cards: the last one sits centred instead of alone at the start of a row */
-.cards>.card:nth-child(7){grid-column:2}
 .card{
   background:#fff;border:1px solid var(--line);border-radius:var(--r-card);
   padding:26px 26px 24px;box-shadow:var(--shadow);
@@ -214,7 +212,6 @@ h2{font-size:clamp(25px,3.2vw,37px);color:var(--green-deep);margin:0 0 14px}
   .hero-figure{order:2}
   .lead{max-width:none}
   .cards,.steps,.size-grid{grid-template-columns:1fr 1fr}
-  .cards>.card:nth-child(7){grid-column:auto}
   .tasmee-grid,.privacy-grid,.download-inner{grid-template-columns:1fr;gap:32px}
   .download-inner{padding:40px}
   .site-nav{display:none}
