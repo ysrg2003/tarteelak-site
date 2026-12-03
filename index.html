@@ -12,6 +12,7 @@
 })();
 </script>
 <meta name="google-site-verification" content="NI7SXPmpSwRJ1VUHfwuZsbsJ3TLgLa6IU1VZXcvJQ2A">
+<meta name="google-site-verification" content="9p3y0UWyAZJteKOkLAOgO8_nofDPXqCFN965As6leVs">
 <title>ترتيلك — تسميع يصحّح خطأك قبل أن تكمل</title>
 <meta name="description" content="تطبيق أندرويد عربي للمصحف والتسميع: يخفي النص لتقرأ من حفظك، وحين تخطئ يعلّم الكلمة ويشغّل مقطعها بصوت الحصري، ولا ينتقل إلى الآية التالية قبل تصحيحها. الملف 6 ميجابايت.">
 <link rel="canonical" href="https://tarteelak-site.vercel.app/">
@@ -60,6 +61,7 @@
   "installUrl": "https://github.com/ysrg2003/tarteelak/releases/tag/tarteelak-v1.0.10",
   "author": { "@type": "Person", "name": "ysrg2003", "url": "https://github.com/ysrg2003" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+  "screenshot": ["https://tarteelak-site.vercel.app/assets/screens/tafsir.webp", "https://tarteelak-site.vercel.app/assets/screens/ayah-menu.webp", "https://tarteelak-site.vercel.app/assets/screens/offline.webp", "https://tarteelak-site.vercel.app/assets/screens/settings.webp"],
   "featureList": [
     "تصحيح الخطأ: تعليم الكلمة وتشغيل مقطعها قبل قبول الآية التالية",
     "تسميع يخفي النص ويعيده عند التوقف",
@@ -84,6 +86,7 @@
       <a href="#how">كيف يعمل</a>
       <a href="#features">ما في التطبيق</a>
       <a href="#tasmee">التسميع</a>
+      <a href="#screens">شاشات</a>
       <a href="#size">الحجم</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="التبديل إلى المظهر الداكن">
@@ -221,12 +224,41 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       موضع لقطات التطبيق الحقيقية والفيديو. لم تُنتج بعد.
-       عند إخراجها من المحاكي: ضع الملفات في assets/screens/ ثم استبدل هذا التعليق
-       بعنصر <figure class="screens"> يحوي <img> لكل لقطة و<video controls> لمقطع التصحيح.
-       لا تُرسم بدائل يدويًا هنا.
-       ============================================================ -->
+  <section class="section" id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">شاشات</p>
+        <h2>من داخل التطبيق</h2>
+        <p class="section-lead">أربع حالات من الإصدار 1.0.10 على أندرويد 8، كما تظهر على الهاتف.</p>
+      </div>
+      <div class="screens">
+        <figure class="shot">
+          <img src="assets/screens/tafsir.webp" width="640" height="1346" loading="lazy" decoding="async"
+               alt="لوحة التفسير داخل التطبيق: عنوان «التفسير · صفحة 1»، وكتاب التفسير الميسر، وتفسير كل آية من الفاتحة تحتها.">
+          <figcaption>لوحة التفسير: تفسير الصفحة كاملة، والكتاب يُختار من خمسة.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/ayah-menu.webp" width="640" height="1346" loading="lazy" decoding="async"
+               alt="قائمة الآية داخل التطبيق: آية محدَّدة بإطار، وحولها أزرار التفسير والاستماع والنسخ والمشاركة والحفظ.">
+          <figcaption>قائمة الآية: حدِّد آية ثم استمع لها أو انسخها أو احفظها.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/offline.webp" width="640" height="1346" loading="lazy" decoding="async"
+               alt="شاشة التسميع دون اتصال: النص مخفي وتبقى أرقام الآيات، وشريط سفلي يقول: لا يوجد اتصال، التسميع يعمل بدون تعرف صوتي.">
+          <figcaption>التسميع دون اتصال: النص مخفي، والشريط يقول إن التسميع يعمل دون تعرّف صوتي.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/settings.webp" width="640" height="1346" loading="lazy" decoding="async"
+               alt="شاشة الإعدادات في التطبيق: المظهر والخط، الحفظ والتسميع والتصحيح، تخطيط المصحف، المحرك والتعرف على الصوت، التنزيلات والصوت، حول والحقوق.">
+          <figcaption>الإعدادات: المظهر والخط، والتسميع والتصحيح، وتخطيط المصحف، والصوت والتنزيلات.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- موضع فيديو التصحيح. لم يُنتج بعد: لقطات الخطأ والتصحيح موقوفة حتى إصلاح عيب العرض.
+       عند وصولها: ضع الملفات في assets/screens/ واستبدل هذا التعليق بعنصر
+       <figure class="screens"> يحوي <video controls> لمقطع التصحيح. لا تُرسم بدائل يدويًا هنا. -->
 
   <section class="section section-alt" id="size">
     <div class="wrap">
