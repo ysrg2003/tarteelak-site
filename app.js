@@ -69,3 +69,15 @@
   dark.addEventListener('change', paint);
   paint();
 })();
+
+// Keep anchor targets clear of the sticky header, at every width.
+(function () {
+  var head = document.querySelector('header');
+  if (!head) return;
+  function measure() {
+    document.documentElement.style.setProperty('--head-h', Math.round(head.getBoundingClientRect().height) + 'px');
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+})();
