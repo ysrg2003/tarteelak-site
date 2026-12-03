@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ysrg2003.github.io/tarteelak-site/sitemap.xml
+Sitemap: https://tarteelak-site.vercel.app/sitemap.xml
