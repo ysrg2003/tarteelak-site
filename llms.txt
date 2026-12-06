@@ -7,6 +7,7 @@
 - [الصفحة الرئيسية](https://tarteelak-site.vercel.app/): ما يفعله التطبيق بالتفصيل، خطوات التسميع، لقطات الشاشة، الحجم، وتغييرات 1.0.12.
 - [التثبيت](https://tarteelak-site.vercel.app/#install): خطوات تثبيت ملف APK على أندرويد، وتنبيه Play الحماية ومعناه.
 - [مقالات](https://tarteelak-site.vercel.app/articles/): فهرس المقالات.
+- [التراخيص والإسناد](https://tarteelak-site.vercel.app/licences.html): ترخيص الشيفرة، ومصادر النص والخط والصوت والتوقيتات، وما لم يُمنح من إذن مكتوب.
 - [تسميع القرآن](https://tarteelak-site.vercel.app/articles/tasmee.html): كيف يعمل التسميع الصوتي، وما يصحّحه وما لا يصحّحه.
 - [مراجعة الحفظ](https://tarteelak-site.vercel.app/articles/murajaa.html): كيف تعرف ما نسيته قبل أن تُسمِع.
 - [قراءة القرآن بدون إنترنت](https://tarteelak-site.vercel.app/articles/offline.html): ما يعمل على الجهاز وما يحتاج اتصالًا.
