@@ -24,6 +24,6 @@
 
 ## روابط
 
-- [صفحة الإصدار](https://github.com/ysrg2003/tarteelak/releases/tag/tarteelak-v1.0.12)
+- [صفحة الإصدار](https://github.com/ysrg2003/tarteelak/releases/tag/tarteelak-v1.0.12-022)
 - [المستودع](https://github.com/ysrg2003/tarteelak)
 - [المشكلات](https://github.com/ysrg2003/tarteelak/issues)
