@@ -82,25 +82,39 @@
   window.addEventListener('load', measure);
 })();
 
-// Install video: nothing is fetched until the visitor asks for it.
+// Videos: nothing is fetched until the visitor asks for it.
 (function () {
-  var box = document.getElementById('install-video');
-  var btn = document.getElementById('install-play');
-  if (!box || !btn) return;
+  function wire(boxId, btnId, src, w, h, poster, label) {
+    var box = document.getElementById(boxId);
+    var btn = document.getElementById(btnId);
+    if (!box || !btn) return;
 
-  btn.addEventListener('click', function () {
-    var v = document.createElement('video');
-    v.controls = true;
-    v.playsInline = true;
-    v.preload = 'auto';
-    v.width = 576;
-    v.height = 1280;
-    v.setAttribute('poster', 'assets/install/poster.webp');
-    v.setAttribute('aria-label', 'تسجيل تثبيت التطبيق على أندرويد');
-    v.src = 'assets/install/install.mp4';
-    box.innerHTML = '';
-    box.appendChild(v);
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
-  });
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      var v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.width = w;
+      v.height = h;
+      v.setAttribute('poster', poster);
+      v.setAttribute('aria-label', label);
+      v.src = src;
+      box.innerHTML = '';
+      box.appendChild(v);
+      if (btn.parentNode) btn.remove();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    btn.addEventListener('click', start);
+    box.addEventListener('click', start);
+    box.style.cursor = 'pointer';
+  }
+
+  wire('install-video', 'install-play', 'assets/install/install.mp4', 576, 1280,
+       'assets/install/poster.webp', 'تسجيل تثبيت التطبيق على أندرويد');
+  wire('demo-video', 'demo-play', 'assets/demo/first-run.mp4', 576, 1230,
+       'assets/demo/poster.webp', 'تسجيل أول تشغيل للتطبيق');
 })();

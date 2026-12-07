@@ -440,6 +440,11 @@ h2{font-size:clamp(25px,3.2vw,37px);color:var(--heading);margin:0 0 14px}
 .video-play span.lbl{background:rgba(9,24,19,.72);padding:.45rem .8rem;border-radius:999px}
 .video-play .tri{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:#123F35;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
 .video-block figcaption{color:var(--muted);font-size:.86rem;margin-top:.6rem;line-height:1.7}
+.video-frame.demo-frame{aspect-ratio:576/1230}
+.video-playbar{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin-top:.65rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.video-playbar:hover{border-color:var(--accent)}
+.video-playbar .tri{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex:0 0 auto}
+.video-playbar .dur{color:var(--muted);font-size:.85rem}
 
 .install-steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
 .install-steps li{position:relative;padding-inline-start:2.4rem;color:var(--body);line-height:1.85}
