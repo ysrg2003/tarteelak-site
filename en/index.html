@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  try{
+    var saved=localStorage.getItem('tarteelak-theme');
+    if(saved==='dark'||saved==='light'){document.documentElement.setAttribute('data-theme',saved);}
+  }catch(e){}
+})();
+</script>
+<title>Tarteelak: Quran memorisation app with recitation correction</title>
+<meta name="description" content="An Android Quran memorisation app that hides the text, stops you at a wrong or missed word, plays that word, and waits until you fix it. Arabic interface.">
+<link rel="canonical" href="https://tarteelak-site.vercel.app/en/">
+<link rel="alternate" hreflang="ar" href="https://tarteelak-site.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://tarteelak-site.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://tarteelak-site.vercel.app/">
+<meta name="theme-color" content="#F5F7F2" id="theme-color">
+<meta name="color-scheme" content="light">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tarteelak">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:title" content="Tarteelak: Quran memorisation app with recitation correction">
+<meta property="og:description" content="Hides the text so you recite from memory, stops at the word you get wrong or miss, plays that word, and does not move on until you fix it. Arabic interface. 5.51 MB.">
+<meta property="og:url" content="https://tarteelak-site.vercel.app/en/">
+<meta property="og:image" content="https://tarteelak-site.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A surah page in the Tarteelak app, set in the Uthmani script">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tarteelak: Quran memorisation app with recitation correction">
+<meta name="twitter:description" content="Hides the text so you recite from memory, stops at the word you get wrong or miss, plays that word, and does not move on until you fix it. Arabic interface. 5.51 MB.">
+<meta name="twitter:image" content="https://tarteelak-site.vercel.app/assets/og.png">
+
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/quran-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+
+<style>
+/* This page only. The site's stylesheet is built for the Arabic pages: its two
+   bundled fonts carry Arabic glyphs and no Latin ones, so English falls through
+   to a Latin stack here instead of loading fonts it cannot use. */
+:root{
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+.lead,.lead-sm{max-width:56ch}
+.hero-copy .lead{max-width:48ch}
+/* Arabic sets a larger headline and wider nav spacing; English needs less of both. */
+h1{font-size:clamp(29px,3.3vw,41px)}
+.site-nav{white-space:nowrap}
+.ui-note{
+  margin:36px 0 0;padding:20px 22px;border:1px solid var(--line);
+  border-inline-start:4px solid var(--gold);background:var(--surface);
+  border-radius:var(--r-card);
+}
+.ui-note h2{margin:0 0 10px;font-size:18.5px;color:var(--heading)}
+.ui-note p{margin:0;font-size:15.5px;line-height:1.85;color:var(--body)}
+.ui-note p+p{margin-top:10px}
+/* .link-quiet is built for the dark panels; on paper it is nearly invisible. */
+.site-foot .link-quiet,.source .link-quiet{color:var(--accent);border-bottom-color:var(--ghost-line)}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Tarteelak",
+  "alternateName": "ترتيلك",
+  "image": "https://tarteelak-site.vercel.app/assets/icon-512.png",
+  "logo": "https://tarteelak-site.vercel.app/assets/icon-512.png",
+  "description": "An Android Quran memorisation app that hides the text so you recite from memory, stops you when you say a word wrong or miss one, plays that word's clip in the reciter's voice, and does not move on until you correct it. The interface is in Arabic.",
+  "inLanguage": "en",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Quran memorisation",
+  "url": "https://tarteelak-site.vercel.app/en/",
+  "softwareVersion": "1.0.12",
+  "fileSize": "5513178",
+  "downloadUrl": "https://github.com/ysrg2003/tarteelak/releases/download/tarteelak-v1.0.12-022/Tarteelak-1.0.12.apk",
+  "installUrl": "https://github.com/ysrg2003/tarteelak/releases/tag/tarteelak-v1.0.12-022",
+  "author": { "@type": "Person", "name": "ysrg2003", "url": "https://github.com/ysrg2003" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+  "screenshot": ["https://tarteelak-site.vercel.app/assets/screens/ayah-menu.webp", "https://tarteelak-site.vercel.app/assets/screens/offline.webp", "https://tarteelak-site.vercel.app/assets/screens/settings.webp", "https://tarteelak-site.vercel.app/assets/screens/tafsir.webp"],
+  "featureList": [
+    "Word-by-word recitation correction: the wrong word is marked and its clip is played before the next ayah is accepted",
+    "The text hides while you recite from memory",
+    "Full Uthmani text, 604 pages and 6,236 ayat, with no page images",
+    "Tafsir from five books under every ayah",
+    "Reading the text works offline; voice checking and audio need a connection",
+    "No account, MIT licensed, direct 5.51 MB APK"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="./" aria-label="Tarteelak, home">
+      <img class="brand-mark" src="../assets/icon-mark.png" width="34" height="34" alt="">
+      <span class="brand-name">Tarteelak</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections of this page">
+      <a href="#how">How it works</a>
+      <a href="#features">What it does</a>
+      <a href="#limits">Limits</a>
+      <a href="#install">Install</a>
+      <a href="../" hreflang="ar" lang="ar">العربية</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    </button>
+    <a class="btn btn-solid btn-head" href="https://github.com/ysrg2003/tarteelak/releases/download/tarteelak-v1.0.12-022/Tarteelak-1.0.12.apk">Download the app</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Android app · Arabic interface · 5.51 MB</p>
+        <h1>A Quran memorisation app that stops you at the word you get wrong</h1>
+        <p class="lead">
+          Tarteelak hides the text so you recite from memory. Say a word wrong, skip one, or
+          jump to another ayah, and listening stops: the word is marked in red, its clip plays
+          in the reciter's voice, and you are taken back to it. The next ayah is not accepted
+          until you correct it.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-solid btn-lg" href="https://github.com/ysrg2003/tarteelak/releases/download/tarteelak-v1.0.12-022/Tarteelak-1.0.12.apk">
+            Download the app
+            <span class="btn-sub">APK · 5.51 MB</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/ysrg2003/tarteelak">Source on GitHub</a>
+        </div>
+        <p class="cta-meta">Version 1.0.12 · Android 8.0 or newer · Free, no ads, no account</p>
+
+        <div class="ui-note">
+          <h2>The interface is in Arabic</h2>
+          <p>
+            Every button, menu and settings screen in Tarteelak is labelled in Arabic, and the app
+            is not translated. If you do not read Arabic, that is worth knowing before you install
+            it rather than after.
+          </p>
+          <p>
+            It also matters less here than it would in most apps. The text you memorise is Arabic,
+            the recitation you hear is Arabic, and the correction you get is an Arabic word marked
+            in red and played back to you. What you learn on top of that is a short list of labels:
+            start, stop, the ayah number, and the correction panel. Nothing else on the screen is
+            needed while you recite.
+          </p>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="../assets/screenshot-real.png" width="576" height="1236"
+                 alt="The Al-Fatiha page inside Tarteelak, with the Arabic interface around it: the surah title in a green frame and the seven ayat in the Uthmani script inside a gold frame.">
+          </div>
+        </div>
+        <figcaption>The app on a phone. The screen is Arabic, as every screen in it is.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2>Three steps, no more</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">01</span>
+          <h3>Open where you are</h3>
+          <p>Pick the surah from the index or go straight to a page: 604 pages and 6,236 ayat, in the Uthmani script.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">02</span>
+          <h3>Start reciting</h3>
+          <p>Press the microphone. The text disappears, and the app listens through Android's speech recogniser and compares what you say with the order of the words in the ayah.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">03</span>
+          <h3>Fix what you missed</h3>
+          <p>A wrong or missed word is marked in red and its clip is played. What follows it stays unresolved until you correct it, and the session does not move to the next ayah before that.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What it does</p>
+        <h2>Recitation correction, word by word</h2>
+        <p class="section-lead">The correction is the point of the app. Everything below is in version 1.0.12, and none of it is a promise about a later release.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>It stops at the word, not the ayah</h3>
+          <p>A wrong word, a missed word, words out of order, or a jump to a different ayah: listening stops, the word is marked in red, its clip plays in Al-Husary's recitation, and you go back to the place you slipped. Nothing after it counts until it is fixed. Three slips in one ayah and you hear the whole ayah.</p>
+        </article>
+        <article class="card">
+          <h3>The text hides while you recite</h3>
+          <p>Starting a session hides the text, and it comes back when you stop or step back. Only the ayah numbers stay on screen.</p>
+        </article>
+        <article class="card">
+          <h3>The full Uthmani text, no page images</h3>
+          <p>604 pages, 6,236 ayat and 77,430 words, in the KFGQPC font bundled with the app. There are no page images: the text itself is what is drawn and zoomed.</p>
+        </article>
+        <article class="card">
+          <h3>Tafsir under every ayah</h3>
+          <p>Five books under each ayah of the page: Al-Muyassar, Al-Qurtubi, Al-Baghawi, Al-Wasit and Ibn Kathir, from Quran.Foundation. Without a download the tafsir is fetched when you open it, so it needs a connection; downloading a surah or a whole book makes it work offline.</p>
+        </article>
+        <article class="card">
+          <h3>Reading offline, checking online</h3>
+          <p>The mushaf and its layout are on the device, so reading the text needs no connection. Word timings are fetched from the content server when a surah is shown. Voice checking runs through Android's speech recogniser, so it needs a connection, and the audio is streamed. If the connection drops mid-session it carries on silently: text hidden, no recognition, no correction.</p>
+        </article>
+        <article class="card">
+          <h3>Listening with word timing</h3>
+          <p>Al-Husary's Murattal and other reciters, timed to the word, for an ayah, a page, a surah or a whole juz. The audio is fetched over the network in this build, and the word timings come from the content server when the page is shown.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What it does not do</p>
+        <h2>The limits, stated plainly</h2>
+        <p class="section-lead">These are on the Arabic pages too. A memorisation tool that overstates itself is worse than one that says where it stops.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>It does not check tajweed or madd</h3>
+          <p>The app compares words and their order. Holding a letter longer or shorter than it should be held is not counted as an error, and the app gives no tajweed judgement at all.</p>
+        </article>
+        <article class="card">
+          <h3>It corrects words, it does not grade you</h3>
+          <p>There is no score and no verdict on the quality of your recitation. What you get is the word you got wrong, and where it was.</p>
+        </article>
+        <article class="card">
+          <h3>It is not on Google Play, and there is no iOS version</h3>
+          <p>The app is a direct APK from the project's GitHub releases, so Google has not reviewed it. It is Android only.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="facts">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">At a glance</p>
+        <h2>What you are installing</h2>
+      </div>
+      <dl class="facts">
+        <dt>Version</dt><dd>1.0.12</dd>
+        <dt>File size</dt><dd>5.51 MB, a direct APK</dd>
+        <dt>Requires</dt><dd>Android 8.0 or newer</dd>
+        <dt>Price</dt><dd>Free, no ads, no account</dd>
+        <dt>Licence</dt><dd>Source under MIT on GitHub</dd>
+        <dt>Distribution</dt><dd>GitHub releases, not Google Play</dd>
+        <dt>Interface language</dt><dd>Arabic only</dd>
+        <dt>Platforms</dt><dd>Android only, no iOS build</dd>
+      </dl>
+      <p class="source">The MIT licence covers the code. The Quran text and the KFGQPC font belong to the King Fahd Complex for the Printing of the Holy Quran, and the recordings belong to their owners; neither is covered by the code licence. The full statement is on the <a class="link-quiet" href="../licences.html" hreflang="ar">licences page</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tasmee">
+    <div class="wrap tasmee-grid">
+      <div class="tasmee-copy">
+        <p class="kicker">The text hides</p>
+        <h2>What a session looks like</h2>
+        <p class="lead-sm">
+          One line of the Al-Fatiha page, in the app's own font. Press the button to see what
+          happens when a session starts: the words withdraw and the ayah number stays. This is also
+          what the session does with no connection: the text hides, and no voice recognition runs.
+        </p>
+        <button class="btn btn-solid" id="demo-toggle" type="button" aria-pressed="false">Hide the text</button>
+        <p class="fineprint">In the app the text returns when you stop or step back, and the ayah number stays visible throughout.</p>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-page" id="demo-page" aria-live="polite">
+          <p class="demo-line" lang="ar" dir="rtl">
+            <span class="w">إِيَّاكَ</span>
+            <span class="w">نَعۡبُدُ</span>
+            <span class="w">وَإِيَّاكَ</span>
+            <span class="w">نَسۡتَعِينُ</span>
+            <span class="num">٥</span>
+          </p>
+        </div>
+        <p class="demo-label">A demonstration of the session behaviour: the text hides, with no voice recognition</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Install</p>
+        <h2>Installing on Android</h2>
+        <p class="section-lead">The app is sideloaded. These are the screens you will see, in the order you see them.</p>
+      </div>
+      <ol class="install-steps">
+        <li><strong>Download the file.</strong> From the download button at the top of this page. It is <span class="ltr">Tarteelak-1.0.12.apk</span>, 5.51 MB.</li>
+        <li><strong>Chrome may warn you.</strong> The browser can say the file may be harmful. That is a standard warning for any <span class="ltr">APK</span> downloaded from the web. The file comes from the project's release page on GitHub; choose to download it anyway.</li>
+        <li><strong>Open the file.</strong> From the download notification, or from the Downloads folder on the phone.</li>
+        <li><strong>Your device may ask about installing from this source.</strong> If it does, allow it for the app you opened the file from, Chrome or Files, then go back to the install screen.</li>
+        <li><strong>Read the Play Protect notice.</strong> Android suggests scanning the app because it has not been checked by Google, which is true of anything not installed from Play. Scan it, or install without scanning. The notice does not mean the app is infected.</li>
+        <li><strong>Finish.</strong> Press Open when it is installed. To update later, download the newer file and install it over this one: 1.0.12 is signed with the same key as 1.0.11, so it installs in place and keeps your settings.</li>
+      </ol>
+      <p class="source">
+        The app is not published on <span class="ltr">Google Play</span> and has had no review from Google.
+        This page does not claim any certification from Google or anyone else.
+      </p>
+    </div>
+  </section>
+
+  <section class="section download" id="download">
+    <div class="wrap download-inner">
+      <div>
+        <h2>Download Tarteelak</h2>
+        <p class="lead-sm">
+          A direct <span class="ltr">APK</span> from the 1.0.12 release page on GitHub. Allow
+          installation from outside the store if your device asks for it.
+        </p>
+      </div>
+      <div class="download-actions">
+        <a class="btn btn-gold btn-lg" href="https://github.com/ysrg2003/tarteelak/releases/download/tarteelak-v1.0.12-022/Tarteelak-1.0.12.apk">
+          Download APK
+          <span class="btn-sub">5.51 MB · 1.0.12</span>
+        </a>
+        <a class="link-quiet" href="https://github.com/ysrg2003/tarteelak/releases/tag/tarteelak-v1.0.12-022">Release page on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <h2>Contact</h2>
+        <p class="lead-sm">
+          Feedback and bug reports go to the project's issue tracker. Include the app version and
+          your device model where you can.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-ghost" href="https://github.com/ysrg2003/tarteelak/issues">Issue tracker</a>
+        <a class="btn btn-ghost" href="https://github.com/ysrg2003/tarteelak">Repository</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-name">Tarteelak</span>
+      <p>Recite, and rise, and recite well</p>
+    </div>
+    <div class="foot-notes">
+      <p>
+        The code is under the <span class="ltr">MIT</span> licence. The Quran text and the
+        <span class="ltr">KFGQPC</span> font belong to the King Fahd Complex for the Printing of
+        the Holy Quran, and the recordings belong to their owners; neither is covered by the code
+        licence.
+      </p>
+      <p>
+        <a class="link-quiet" href="../" hreflang="ar" lang="ar">العربية</a> ·
+        <a class="link-quiet" href="../licences.html" hreflang="ar">Licences and credits</a> ·
+        <a class="link-quiet" href="https://github.com/ysrg2003/tarteelak/issues">Issues</a>
+      </p>
+      <p class="foot-meta">Version 1.0.12 · December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Theme: same storage key as the Arabic pages, so a choice carries across both.
+  var root=document.documentElement;
+  var btn=document.getElementById('theme-toggle');
+  var meta=document.getElementById('theme-color');
+  if(btn){
+    var dark=window.matchMedia('(prefers-color-scheme: dark)');
+    function current(){
+      var set=root.getAttribute('data-theme');
+      if(set==='dark'||set==='light') return set;
+      return dark.matches?'dark':'light';
+    }
+    function paint(){
+      var isDark=current()==='dark';
+      btn.setAttribute('aria-label', isDark?'Switch to light theme':'Switch to dark theme');
+      btn.setAttribute('aria-pressed', String(isDark));
+      if(meta) meta.setAttribute('content', isDark?'#0D1B17':'#F5F7F2');
+    }
+    btn.addEventListener('click', function(){
+      var next=current()==='dark'?'light':'dark';
+      root.setAttribute('data-theme', next);
+      try{localStorage.setItem('tarteelak-theme', next);}catch(e){}
+      paint();
+    });
+    dark.addEventListener('change', paint);
+    paint();
+  }
+
+  // The session demo: the words withdraw, the ayah number stays.
+  var page=document.getElementById('demo-page');
+  var toggle=document.getElementById('demo-toggle');
+  if(page&&toggle){
+    var hidden=false;
+    function setHidden(next){
+      hidden=next;
+      page.setAttribute('data-hidden', String(hidden));
+      toggle.setAttribute('aria-pressed', String(hidden));
+      toggle.textContent = hidden?'Show the text':'Hide the text';
+    }
+    toggle.addEventListener('click', function(){ setHidden(!hidden); });
+  }
+
+  // Keep anchor targets clear of the sticky header.
+  var head=document.querySelector('header');
+  if(head){
+    function measure(){ root.style.setProperty('--head-h', Math.round(head.getBoundingClientRect().height)+'px'); }
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+  }
+})();
+</script>
+</body>
+</html>
