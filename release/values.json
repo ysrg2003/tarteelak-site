@@ -1,0 +1,10 @@
+{
+  "versionName": "1.0.25",
+  "versionCode": 65,
+  "sha256": "68a8fd2b21da9254b571882592195b0f06061b766b13f3c470d66407234ff81c",
+  "sizeBytes": 10611126,
+  "commit": "0d30a15",
+  "apkFile": "tarteelak-1.0.25-65.apk",
+  "notesAr": "التصحيح يصدر من تسجيل الآية على الجهاز، ولا ينتظر الشبكة.",
+  "siteHost": "https://tarteelak-site.vercel.app"
+}
