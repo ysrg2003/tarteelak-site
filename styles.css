@@ -424,6 +424,11 @@ h2{font-size:clamp(25px,3.2vw,37px);color:var(--heading);margin:0 0 14px}
 .article-cta{margin:2.4rem 0 1rem;padding:1.2rem 1.25rem;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between}
 .article-cta p{margin:0;color:var(--body);font-size:.98rem}
 .article-cta .btn{flex:0 0 auto}
+/* .prose a{color:var(--accent)} is more specific than .btn-solid, which painted the label in the
+   button colour. These restore the button palettes inside prose. */
+.article-cta .btn-solid{color:var(--accent-ink);text-decoration:none}
+.article-cta .btn-gold{color:var(--gold-ink);text-decoration:none}
+.article-cta .btn-ghost{color:var(--heading);text-decoration:none}
 
 .related{margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line)}
 .related h2{font-size:1.05rem;margin:0 0 .6rem}
