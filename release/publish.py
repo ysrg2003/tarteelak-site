@@ -9,7 +9,7 @@ regenerates version.json and the measured size section from the APK itself, and
 moves the APK into download/. Run it with the values that are already published
 and the tree does not change - that is the check that it covers everything.
 """
-import argparse, hashlib, io, json, os, shutil, sys, zipfile
+import argparse, hashlib, io, json, os, re, shutil, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR_DIGITS = str.maketrans('0123456789.', '٠١٢٣٤٥٦٧٨٩٫')
@@ -140,12 +140,17 @@ def main():
         for old, rep in pairs:
             if old and old != rep:
                 s = s.replace(old, rep)
+        # any apk file name still in the page is the old one, whatever values.json says
+        s = re.sub(r'tarteelak-[0-9.]+-\d+\.apk', new['apkFile'], s)
         # the measured size block is regenerated, not patched
         i, j = s.find('<section class="section section-alt" id="size">'), None
         if i >= 0:
             j = s.find('</section>', i) + len('</section>')
             block = size_section(unpacked, assets, libs, dex, new_mb, new['versionName'], new['sizeBytes'])
             s = s[:i] + block + s[j:]
+        stale = sorted(set(re.findall(r'tarteelak-[0-9.]+-\d+\.apk', s)) - {new['apkFile']})
+        if stale:
+            sys.exit(f'{page}: apk name left behind: {stale}')
         if s != o:
             changed += 1
             if not a.dry_run:
