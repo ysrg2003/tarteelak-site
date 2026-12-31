@@ -122,6 +122,8 @@ def main():
         (cur['versionName'], new['versionName']),
         (cur['versionName'].translate(AR_DIGITS), new['versionName'].translate(AR_DIGITS)),
         (cur['sha256'], new['sha256']),
+        (f"{cur['sha256'][:8]}\u2026{cur['sha256'][-4:]}", f"{new['sha256'][:8]}\u2026{new['sha256'][-4:]}"),
+        (f"versionCode {cur['versionCode']}", f"versionCode {new['versionCode']}"),
         (cur['commit'], new['commit']),
         (cur['apkFile'], new['apkFile']),
         (f'{cur["sizeBytes"]:,}', f'{new["sizeBytes"]:,}'),
@@ -153,8 +155,11 @@ def main():
         'versionCode': int(new['versionCode']),
         'versionName': new['versionName'],
         'url': f"{new['siteHost']}/download/{new['apkFile']}",
-        'notes': new['notesAr'],
     }
+    # notes is optional in the manifest: it is omitted until an approved line exists,
+    # so the app never shows words nobody signed off on.
+    if new.get('notesAr'):
+        manifest['notes'] = new['notesAr']
     if not a.dry_run:
         io.open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8').write(
             json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
