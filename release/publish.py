@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn the published values into a new release in one pass.
 
-    python3 release/publish.py --apk /downloads/tarteelak-1.0.27-67.apk \
+    python3 release/publish.py --apk /path/to/new.apk \
         --values new.json
 
 It rewrites every place the version, size, hash, commit and file name appear,
