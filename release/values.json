@@ -1,10 +1,10 @@
 {
-  "versionName": "1.0.63",
-  "versionCode": 103,
-  "sha256": "15f67f38fe8d2c0a390328d3a13c4769e221b573b779cd1e612f99bd72ca1d70",
-  "sizeBytes": 10622374,
-  "commit": "633f162",
-  "apkFile": "tarteelak-1.0.63-103.apk",
+  "versionName": "1.0.75",
+  "versionCode": 115,
+  "commit": "221b9bd",
+  "apkFile": "tarteelak-1.0.75-115.apk",
   "notesAr": "",
-  "siteHost": "https://tarteelak-site.vercel.app"
+  "siteHost": "https://tarteelak-site.vercel.app",
+  "sha256": "5b7f0228e03f390f7dcd93c674d2de2abc4c94d51338eae3162141688f9228c0",
+  "sizeBytes": 10622906
 }
