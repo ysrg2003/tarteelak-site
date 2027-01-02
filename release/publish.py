@@ -128,6 +128,7 @@ def main():
         (cur['commit'], new['commit']),
         (cur['apkFile'], new['apkFile']),
         (f'{cur["sizeBytes"]:,}', f'{new["sizeBytes"]:,}'),
+        (str(cur['sizeBytes']), str(new['sizeBytes'])),
         (f'{old_mb} ميجابايت', f'{new_mb} ميجابايت'),
         (f'{old_mb} MB', f'{new_mb} MB'),
     ]
