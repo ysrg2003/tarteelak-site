@@ -13,7 +13,8 @@ import argparse, hashlib, io, json, os, re, shutil, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR_DIGITS = str.maketrans('0123456789.', '٠١٢٣٤٥٦٧٨٩٫')
-PAGES = ['index.html', 'en/index.html', 'download/index.html', 'en/download/index.html'] + \
+PAGES = ['index.html', 'en/index.html', 'download/index.html', 'en/download/index.html',
+         'llms.txt'] + \
         ['articles/' + f for f in sorted(os.listdir(os.path.join(ROOT, 'articles')))
          if f.endswith('.html')]
 # licences.html is deliberately absent: its version mentions are attribution, not the release.
